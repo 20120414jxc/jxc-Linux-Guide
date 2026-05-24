@@ -55,3 +55,4 @@ Debian 是众多流行发行版的“上游”，包括：
 Debian 通过邮件列表、IRC、Wiki 和每年一度的 DebConf 大会协作。其项目领导层由年度选举产生，资金由非营利组织 SPI（Software in the Public Interest） 管理，确保项目永远服务于用户和自由软件。
 
 简言之，Debian 是开源世界里一块坚韧的基石——如果你追求“自由、稳定、不被商业裹挟”的操作系统，它几乎是终极答案。
+[[Debian的安装]]

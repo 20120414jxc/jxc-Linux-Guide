@@ -8,35 +8,16 @@
         "type": "tabs",
         "children": [
           {
-            "id": "7010ed88d7056284",
+            "id": "c564d67408c9d935",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "ArchLinux教程/Arch Linux安装.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Arch Linux安装"
-            }
-          },
-          {
-            "id": "31319b72a2b1964a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "README.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "README"
+              "title": "新标签页"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -127,7 +108,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "Arch Linux包管理.md",
+            "file": "8.Linux图形界面.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -183,24 +164,37 @@
       "bases:新建数据库": false
     }
   },
-  "active": "31319b72a2b1964a",
+  "active": "c564d67408c9d935",
   "lastOpenFiles": [
-    "README.md",
-    "ArchLinux教程/Arch Linux安装.md",
-    "ArchLinux教程/图片/2.png",
+    "btrfs文件系统.md",
+    "快照.md",
+    "btrfs文件系统.md.bak",
     "ArchLinux教程/常用软件安装.md",
     "ArchLinux教程/kde桌面环境.md",
-    "ArchLinux教程/第一次启动arch.md",
-    "kde桌面环境.md",
     "ArchLinux教程/Arch Linux包管理.md",
-    "Arch Linux包管理.md",
-    "常用软件安装.md",
-    "第一次启动arch.md",
-    "Linux基础知识/Linux基础知识目录.md",
-    "Linux基础知识/8.Linux发行版选择.md",
-    "Debian教程/Debian包管理.md",
-    "Debian教程/Debian shell美化.md",
+    "ArchLinux教程/第一次启动arch.md",
+    "ArchLinux教程/Arch Linux安装.md",
     "ArchLinux教程/Arch Linux介绍.md",
+    "Debian教程/Debian shell美化.md",
+    "Debian教程/Debian包管理.md",
+    "Debian教程/Debian的安装.md",
+    "8.Linux图形界面.md",
+    "Debian教程/Debian介绍.md",
+    "Debian教程/Debian教程目录.md",
+    "Linux基础知识/8.Linux发行版选择.md",
+    "Linux基础知识/7.Linux引导器.md",
+    "Linux基础知识/6.Linux服务.md",
+    "Linux基础知识/5.Linux shell介绍.md",
+    "Linux基础知识/4.Linux用户.md",
+    "Linux基础知识/3.Linux文件系统.md",
+    "Linux基础知识/2.Linux发行版.md",
+    "Linux基础知识/1.Linux介绍.md",
+    "Linux基础知识/9.Linux图形界面.md",
+    "Linux基础知识/图片/Screenshot_20260522_130822_com_microsoft_emmx_ChromeTabbedActivity.jpg",
+    "Linux基础知识/图片/Screenshot_20260522_130350.jpg",
+    "README.md",
+    "ArchLinux教程/图片/2.png",
+    "kde桌面环境.md",
     "ArchLinux教程/图片/Screenshot_20260522_132852_com_microsoft_emmx_ChromeTabbedActivity.jpg",
     "ArchLinux教程/图片/Screenshot_20260522_132926_com_microsoft_emmx_ChromeTabbedActivity.jpg",
     "2.png",
@@ -208,23 +202,10 @@
     "Screenshot_20260522_132926_com_microsoft_emmx_ChromeTabbedActivity 1.jpg",
     "Screenshot_20260522_132852_com_microsoft_emmx_ChromeTabbedActivity 1.jpg",
     "Screenshot_20260522_132852_com_microsoft_emmx_ChromeTabbedActivity.jpg",
-    "Screenshot_20260522_132944_com_microsoft_emmx_ChromeTabbedActivity.jpg",
-    "Screenshot_20260522_132926_com_microsoft_emmx_ChromeTabbedActivity.jpg",
-    "Linux基础知识/1.Linux介绍.md",
-    "Arch Linux介绍.md",
-    "Arch Linux安装.md",
     "ArchLinux教程/图片",
-    "mirrors.tuna.tsinghua.edu.cn.md",
     "ArchLinux教程",
-    "Linux基础知识/9.Linux图形界面.md",
     "未命名",
-    "Debian教程/Debian的安装.md",
-    "Debian教程/Debian介绍.md",
-    "8.Linux图形界面.md",
     "Linux基础知识/图片",
-    "Debian教程/Debian教程目录.md",
-    "README.md",
-    "Debian教程目录.md",
     "Debian教程/Debian包管理.md.bak",
     "Debian教程/图片",
     "Debian包管理.md.bak",
