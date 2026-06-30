@@ -11,10 +11,14 @@
             "id": "c564d67408c9d935",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Linux基础知识/Linux基础知识目录.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "Linux基础知识目录"
             }
           }
         ]
@@ -166,6 +170,7 @@
   },
   "active": "c564d67408c9d935",
   "lastOpenFiles": [
+    "README.md",
     "btrfs文件系统.md",
     "快照.md",
     "btrfs文件系统.md.bak",
@@ -192,7 +197,6 @@
     "Linux基础知识/9.Linux图形界面.md",
     "Linux基础知识/图片/Screenshot_20260522_130822_com_microsoft_emmx_ChromeTabbedActivity.jpg",
     "Linux基础知识/图片/Screenshot_20260522_130350.jpg",
-    "README.md",
     "ArchLinux教程/图片/2.png",
     "kde桌面环境.md",
     "ArchLinux教程/图片/Screenshot_20260522_132852_com_microsoft_emmx_ChromeTabbedActivity.jpg",
