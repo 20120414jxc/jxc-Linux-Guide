@@ -105,9 +105,6 @@ sudo apt clean #(清除缓存)
 ## 附加源可以选什么？
 由于Debian稳定版软件包较旧，某些软件比如firefox还是长期支持版本，包名为firefox-esr，比标准版缺少一些功能，所以可以添加firefox源。
 添加方法[Mozilla教育源](https://help.mirrors.cernet.edu.cn/mozilla/)
-**重要提示！**
-添加源时需要按照[火狐官方网站](https://support.mozilla.org/en-US/kb/install-firefox-linux#w_install-firefox-deb-package-for-debian-based-distributions)的方法导入密钥，再导入教育源（不使用教育源的密钥导入方法）。
-
 然后：
 ```
 sudo apt update 
@@ -161,5 +158,4 @@ build-essential cmake gdb 必装，编译工具链
 audacity 音频编辑
 obsidian markdown文件阅读器(本教程可以用此软件查看)
 
-# 下一章：
-[[Debian shell美化]]
+[Debian桌面环境](./Debian桌面环境.md)

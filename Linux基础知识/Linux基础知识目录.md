@@ -1,9 +1,9 @@
-# [[1.Linux介绍]]
-# [[2.Linux发行版]]
-# [[3.Linux文件系统]]
-# [[4.Linux用户]]
-# [[5.Linux shell介绍]]
-# [[6.Linux服务]]
-# [[7.Linux引导器]]
-# [[8.Linux发行版选择]]
-# [[9.Linux图形界面]]
+# [Linux介绍](./1.Linux介绍.md)
+# [Linux发行版](./2.Linux发行版.md)
+# [Linux文件系统](./3.Linux文件系统.md)
+# [Linux用户](./4.Linux用户.md)
+# [Linux shell介绍](./5.Linuxshell介绍.md)
+# [Linux服务](./6.Linux服务.md)
+# [Linux引导器](./7.Linux引导器.md)
+# [Linux发行版选择](./8.Linux发行版选择.md)
+# [Linux图形界面](./9.Linux图形界面.md)
