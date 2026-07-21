@@ -179,7 +179,10 @@ vda    254:0    0    20G  0 disk
 ##### 格式化分区
 运行以下命令格式化分区为btrfs文件系统
 ```
-mount -t btrfs /dev/vda2 /mnt
+mkfs.btrfs /dev/vda2
+
+#加上 -f 参数可以强制格式化
+
 ```
 运行以下命令格式化swap分区
 ```
@@ -188,12 +191,44 @@ mkswap /dev/vda1
 ##### 挂载分区
 ```
 mount -t btrfs /dev/vda2 /mnt
+
 ```
+创建子卷
 ```
+
+btrfs subvolume create /mnt/@
+btrfs subvolume create /mnt/@home
+umount /mnt
+```
+挂载子卷
+```
+mount -t btrfs -o subvol=/@,compress=zstd /dev/vda2 /mnt
+mount --mkdir -t btrfs -o subvol=/@home,compress=zstd /dev/vda2 /mnt/home
 swapon /dev/vda1
 ```
+复查挂载
 ```
-mount /dev/vda1 /mnt/boot
+df -h
+```
+示例输出
+```
+Filesystem      Size  Used Avail Use% Mounted on
+dev             1.8G     0  1.8G   0% /dev
+run             2.0G  9.1M  1.9G   1% /run
+/dev/sr0        1.5G  1.5G     0 100% /run/archiso/bootmnt
+cowspace        256M  488K  256M   1% /run/archiso/cowspace
+/dev/loop0     1000M 1000M     0 100% /run/archiso/airootfs
+airootfs        256M  488K  256M   1% /
+tmpfs           2.0G     0  2.0G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           2.0G     0  2.0G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs           2.0G  2.7M  2.0G   1% /etc/pacman.d/gnupg
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           391M  8.0K  391M   1% /run/user/0
+/dev/vda2        16G  6.2M   16G   1% /mnt
+/dev/vda2        16G  6.2M   16G   1% /mnt/home
 ```
 ##### 选择镜像
 ```
@@ -201,7 +236,116 @@ printf '%s' 'Server = https://mirrors.cernet.edu.cn/archlinux/$repo/os/$arch
 ' | sudo tee /etc/pacman.d/mirrorlist
 ```
 #### 安装基础系统
+```
+pacstrap -K /mnt base linux linux-firmware btrfs-progs networkmanager vim nano sudo amd-ucode zsh zsh-completions
 
+# -K 初始化密钥
+# base 基础系统
+# linux 内核
+# linux-firmware 固件
+# btrfs-progs Btrfs文件系统的管理工具
+# networkmanager 网络服务
+# vim nano 文本编辑器
+# sudo 权限管理
+# amd-ucode 微码，修复和优化 CPU，Intel 用户安装 intel-ucode
+# zsh 命令行shell，比bash更加强大，推荐使用
+# zsh-completions zsh的自动补全插件
+```
+生成fstab文件
+```
+genfstab -U /mnt >> /mnt/etc/fstab
+```
+#### 配置系统
+##### 进入系统
+```
+arch-chroot /mnt
+```
+##### 配置时区
+```
+timedatectl set-timezone Asia/Shanghai
+```
+##### 同步硬件时钟
+```
+hwclock --systohc
+```
+##### 本地化
+1.编辑/etc/locale.gen文件
+```
+vim /etc/locale.gen
+```
+按i键进入编辑模式，将#en_US.UTF-8 UTF-8和#zh_CN.UTF-8 UTF-8的注释去掉，按下esc键退出编辑模式，输入:wq保存并退出vim
+2.生成locale文件
+```
+locale-gen
+```
+##### 设置主机名
+```
+vim /etc/hostname
 
+```
+按i键进入编辑模式，输入主机名，按下esc键退出编辑模式，输入:wq保存并退出vim
+##### 设置root密码
+```
+passwd
+```
+输入过程不显示，直接输入回车即可。
 
+##### 配置引导
+1. 安装GRUB引导程序
+```
+pacman -S grub efibootmgr
+
+```
+2. 配置GRUB引导程序
+```
+grub-install /dev/vda
+```
+**注意：/dev/vda是你要使用的硬盘，后边不能有数字，比如/dev/vda1**
+3. 生成GRUB配置文件
+```
+grub-mkconfig -o /boot/grub/grub.cfg
+```
+##### 配置网络服务
+启动网络服务
+```
+systemctl enable NetworkManager
+```
+systemctl 是systemd的命令行工具，用于管理系统服务。
+##### ssh 配置(可选)
+ssh介绍：
+```
+SSH（Secure Shell）是一种加密的网络协议，用于在两个计算机之间安全地传输数据。
+
+1. 安装ssh服务器
+```
+pacman -S sshd
+```
+2. 配置ssh服务器
+```
+systemctl enable sshd
+```
+3. 启动ssh服务器
+```
+systemctl start sshd
+```
+4. 配置ssh服务器
+```
+systemctl enable sshd
+```
+5. 启动ssh服务器
+```
+systemctl start sshd
+```
+6. 配置ssh服务器
+```
+systemctl enable sshd
+```
+##### 退出系统
+```
+exit
+```
+##### 重启系统
+```
+reboot
+```
 [[第一次启动arch]]
