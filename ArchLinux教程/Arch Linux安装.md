@@ -78,7 +78,10 @@ pkg update && pkg upgrade -y && pkg install openssh -y
 ```
 注意，由于可以使用的电脑有中文字体，所以连接好后，archinstall的语言也可以选为中文
 
-## 手动安装
+## 手动安装（全盘安装）
+### 前期准备
+#### 必须备份硬盘数据，并且使用DG磁盘分区工具将所有分区删除
+#### 学习引导和分区
 ### 电脑的引导
 常见的引导方式有UEFI和BIOS
 BIOS常见于旧的电脑，UEFI常见于新的电脑
@@ -91,6 +94,42 @@ ls /sys/firmware/efi
 ### 分区的介绍
 分区就是将硬盘分成一个或多个区域，每个区域都可以有不同的文件系统，举个小白熟悉的例子，Windows的每个盘符对应的就是一个分区
 分区是安装Arch Linux的重要一步，它决定了系统在硬盘上的布局和性能。
+#### 调大字体(可选)
+```
+setfont -d
+```
+#### 连接网络
+如果是有线网络，电脑会自动连接
+使用以下命令查看网络连接
+```
+ip a
+ping bililibili.com -c 4
+```
+![5.png](./Pictures/5.png)
+如果enp1s0下边有192.168.x.x的IP地址，并且ping成功，说明有线网络连接成功
+如果是无线网络，需要手动连接
+```
+device list #列出设备
+
+station wlan0 scan #扫描网络
+
+station wlan0 get-networks #列出所有扫描的wifi
+
+station wlan0 connect 【此处是你的wifi名字（不能是中文）】
+
+exit #退出连接工具
+```
+#### 同步时间
+```
+timedatectl
+```
+![6.png](./Pictures/6.png)
+如果出现以上情况，说明时间同步成功
+如果没有，说明时间同步失败，需要手动同步时间
+```
+timedatectl set-ntp true
+```
+
 #### BIOS分区布局
 先复习和学习新概念，参见[Linux文件系统](Linux基础知识/3.Linux文件系统.md)和[btrfs文件系统](./btrfs文件系统.md)
 为了正常使用快照，根分区必须是btrfs文件系统，要想恢复内核，装载内核的/boot必须是btrfs文件系统
@@ -99,16 +138,69 @@ ls /sys/firmware/efi
 (建议使用ssh连接live环境，避免敲错命令)
 首先运行
 ```
-lsblk -ptl
+lsblk -pl
 ```
 示例输出
 ```
-NAME       ALIGNMENT MIN-IO OPT-IO PHY-SEC LOG-SEC ROTA SCHED       RQ-SIZE   RA  WSAME
-/dev/loop0         0    512      0     512     512    1 none            128 2560     0B
-/dev/sr0           0   2048      0    2048    2048    1 mq-deadline      64  256     0B
-/dev/vda           0    512      0     512     512    1 mq-deadline     256 8192     0B
+NAME       MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+/dev/loop0   7:0    0 999.4M  1 loop /run/archiso/airootfs
+/dev/sr0    11:0    1   1.5G  1 rom  /run/archiso/bootmnt
+/dev/vda   254:0    0    20G  0 disk 
 ```
-
+看硬盘容量确定你要使用的硬盘，一般为/dev/sda或者其他，根据实际情况选择。
+**注意！硬盘要选对！这里是全盘安装！硬盘数据会全部丢失！**
+##### 分区
+运行
+```
+cfdisk /dev/sda
+```
+/dev/sda是你要使用的硬盘，根据实际情况选择
+如果是新硬盘，选择dos
+如果是用过的硬盘，要转化为dos
+```
+wipefs -a /dev/sda
+```
+然后用cfdisk选择dos
+接下来使用tab键选择底下的菜单栏到new，回车，会让你创建一定大小的分区，删除前边的xxG，然后需要知晓你内存大小和硬盘大小，输入<内存大小>G，回车，然后回车，然后使用tab键移动到下方菜单栏的type，回车，使用方向键选中Linux swap / Solaris，回车。
+用下键选中上方的Free space，回车，输入<硬盘大小>时，无须操作，直接回车，然后回车，然后使用tab键移动到下方菜单栏的Write，再输入yes，然后回车，分区完成。用tab键移动到下方菜单栏的Quit，回车，退出cfdisk
+此时运行
+```
+lsblk -pl
+```
+查看分区情况，示例输出
+```
+NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0    7:0    0 999.4M  1 loop /run/archiso/airootfs
+sr0     11:0    1   1.5G  1 rom  /run/archiso/bootmnt
+vda    254:0    0    20G  0 disk 
+├─vda1 254:1    0     4G  0 part 
+└─vda2 254:2    0    16G  0 part 
+```
+##### 格式化分区
+运行以下命令格式化分区为btrfs文件系统
+```
+mount -t btrfs /dev/vda2 /mnt
+```
+运行以下命令格式化swap分区
+```
+mkswap /dev/vda1
+```
+##### 挂载分区
+```
+mount -t btrfs /dev/vda2 /mnt
+```
+```
+swapon /dev/vda1
+```
+```
+mount /dev/vda1 /mnt/boot
+```
+##### 选择镜像
+```
+printf '%s' 'Server = https://mirrors.cernet.edu.cn/archlinux/$repo/os/$arch
+' | sudo tee /etc/pacman.d/mirrorlist
+```
+#### 安装基础系统
 
 
 
